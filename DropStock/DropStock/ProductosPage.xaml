@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:modelos="clr-namespace:DropStock.Modelos"
+             x:Class="DropStock.ProductosPage"
+             Title="Productos">
+
+    <Grid>
+        <!-- ===== Vista de lista: búsqueda + botón agregar + lista ===== -->
+        <Grid x:Name="PanelLista" RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+            <SearchBar x:Name="BarraBusqueda" Grid.Row="0"
+                       Placeholder="Buscar por nombre, categoría o talla"
+                       TextChanged="BarraBusqueda_TextChanged" />
+
+            <Button Grid.Row="1" Text="+ Agregar producto" Style="{StaticResource BotonAcento}"
+                    Clicked="BotonNuevo_Clicked" />
+
+            <Label x:Name="EtiquetaVacio" Grid.Row="2" Text="No hay productos para mostrar."
+                   Style="{StaticResource Subtitulo}" HorizontalOptions="Center" IsVisible="False" />
+
+            <CollectionView x:Name="ListaProductos" Grid.Row="2" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="modelos:ProductosModel">
+                        <Border Style="{StaticResource Tarjeta}">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding Nombre}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding Categoria, StringFormat='Categoría: {0}'}" Style="{StaticResource Subtitulo}" />
+                                <Label Text="{Binding Talla, StringFormat='Talla / variante: {0}'}" Style="{StaticResource Subtitulo}" />
+                                <Label Text="{Binding Precio, StringFormat='Precio: ${0:N2}'}" />
+                                <Label Text="{Binding Stock, StringFormat='Stock: {0} unidades'}" />
+                                <Label Text="Activo" TextColor="{StaticResource ColorExito}" FontAttributes="Bold">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Activo}" Value="False">
+                                            <Setter Property="Text" Value="Inactivo" />
+                                            <Setter Property="TextColor" Value="{StaticResource ColorPeligro}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                    <Button Grid.Column="0" Text="Editar" Style="{StaticResource BotonSecundario}"
+                                            Clicked="BotonEditar_Clicked" />
+                                    <Button Grid.Column="1" Text="Eliminar" Style="{StaticResource BotonPeligro}"
+                                            Clicked="BotonEliminar_Clicked" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- ===== Vista de formulario (agregar / editar) ===== -->
+        <ScrollView x:Name="PanelFormulario" IsVisible="False">
+            <VerticalStackLayout Padding="20" Spacing="10" MaximumWidthRequest="560">
+                <Label x:Name="TituloFormulario" Text="Nuevo producto" Style="{StaticResource Titulo}" />
+
+                <Label Text="Nombre *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryNombre" Placeholder="Ej. Camiseta Oversize Negra" />
+
+                <Label Text="Categoría *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryCategoria" Placeholder="Ej. Camisetas" />
+
+                <Label Text="Talla / variante *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryTalla" Placeholder="Ej. M" />
+
+                <Label Text="Precio (USD) *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryPrecio" Placeholder="Ej. 22.50" Keyboard="Numeric" />
+
+                <Label Text="Stock (unidades) *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryStock" Placeholder="Ej. 30" Keyboard="Numeric" />
+
+                <HorizontalStackLayout Spacing="10">
+                    <Switch x:Name="SwitchActivo" IsToggled="True" />
+                    <Label Text="Producto activo (a la venta)" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <Button x:Name="BotonGuardar" Text="Guardar" Margin="0,10,0,0" Clicked="BotonGuardar_Clicked" />
+                <Button Text="Cancelar" Style="{StaticResource BotonSecundario}" Clicked="BotonCancelar_Clicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

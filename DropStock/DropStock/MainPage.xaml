@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DropStock.MainPage"
+             Title="DropStock">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14" MaximumWidthRequest="520">
+            <Label x:Name="EtiquetaSaludo" Text="Hola" Style="{StaticResource Titulo}" />
+            <Label Text="¿Qué quieres gestionar hoy?" Style="{StaticResource Subtitulo}" />
+
+            <Button Text="📦  Productos" Clicked="BotonProductos_Clicked" Margin="0,10,0,0" />
+            <Button Text="🧾  Pedidos" Clicked="BotonPedidos_Clicked" />
+            <Button Text="⏳  Reservas" Clicked="BotonReservas_Clicked" />
+            <Button Text="📊  Resumen" Clicked="BotonResumen_Clicked" />
+
+            <Button Text="Cerrar sesión" Style="{StaticResource BotonPeligro}" Margin="0,20,0,0"
+                    Clicked="BotonCerrarSesion_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

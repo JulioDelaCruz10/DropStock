@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:modelos="clr-namespace:DropStock.Modelos"
+             x:Class="DropStock.ResumenPage"
+             Title="Resumen">
+
+    <Grid>
+        <!-- ===== Vista de lista ===== -->
+        <Grid x:Name="PanelLista" RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="12">
+            <SearchBar x:Name="BarraBusqueda" Grid.Row="0"
+                       Placeholder="Buscar por fecha (dd/mm/aaaa) o cifras"
+                       TextChanged="BarraBusqueda_TextChanged" />
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="+ Agregar corte" Style="{StaticResource BotonAcento}"
+                        Clicked="BotonNuevo_Clicked" />
+                <Button Grid.Column="1" Text="⚡ Generar corte automático"
+                        Clicked="BotonAutomatico_Clicked" />
+            </Grid>
+
+            <Label Grid.Row="2" Style="{StaticResource Subtitulo}"
+                   Text="El corte automático suma el stock de los productos activos, cuenta los pedidos y suma sus totales." />
+
+            <Label x:Name="EtiquetaVacio" Grid.Row="3" Text="No hay cortes para mostrar."
+                   Style="{StaticResource Subtitulo}" HorizontalOptions="Center" IsVisible="False" />
+
+            <CollectionView x:Name="ListaResumen" Grid.Row="3" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="modelos:ResumenModel">
+                        <Border Style="{StaticResource Tarjeta}">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding FechaCorte, StringFormat='Corte del {0:dd/MM/yyyy}'}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding UnidadesRestantes, StringFormat='Unidades restantes: {0}'}" />
+                                <Label Text="{Binding PedidosTotal, StringFormat='Pedidos totales: {0}'}" />
+                                <Label Text="{Binding IngresoEstimado, StringFormat='Ingreso estimado: ${0:N2}'}"
+                                       TextColor="{StaticResource ColorExito}" FontAttributes="Bold" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                    <Button Grid.Column="0" Text="Editar" Style="{StaticResource BotonSecundario}"
+                                            Clicked="BotonEditar_Clicked" />
+                                    <Button Grid.Column="1" Text="Eliminar" Style="{StaticResource BotonPeligro}"
+                                            Clicked="BotonEliminar_Clicked" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- ===== Vista de formulario ===== -->
+        <ScrollView x:Name="PanelFormulario" IsVisible="False">
+            <VerticalStackLayout Padding="20" Spacing="10" MaximumWidthRequest="560">
+                <Label x:Name="TituloFormulario" Text="Nuevo corte" Style="{StaticResource Titulo}" />
+
+                <Label Text="Unidades restantes *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryUnidades" Placeholder="Ej. 85" Keyboard="Numeric" />
+
+                <Label Text="Pedidos totales *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryPedidos" Placeholder="Ej. 3" Keyboard="Numeric" />
+
+                <Label Text="Ingreso estimado (USD) *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryIngreso" Placeholder="Ej. 134.47" Keyboard="Numeric" />
+
+                <Label Text="Fecha de corte *" Style="{StaticResource EtiquetaCampo}" />
+                <DatePicker x:Name="SelectorCorte" />
+
+                <Button x:Name="BotonGuardar" Text="Guardar" Margin="0,10,0,0" Clicked="BotonGuardar_Clicked" />
+                <Button Text="Cancelar" Style="{StaticResource BotonSecundario}" Clicked="BotonCancelar_Clicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

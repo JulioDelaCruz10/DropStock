@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DropStock.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- ===== Colores reutilizables ===== -->
+            <Color x:Key="ColorPrimario">#111827</Color>
+            <Color x:Key="ColorAcento">#6D28D9</Color>
+            <Color x:Key="ColorFondo">#F3F4F6</Color>
+            <Color x:Key="ColorTarjeta">#FFFFFF</Color>
+            <Color x:Key="ColorTexto">#111827</Color>
+            <Color x:Key="ColorTextoSuave">#6B7280</Color>
+            <Color x:Key="ColorBorde">#E5E7EB</Color>
+            <Color x:Key="ColorExito">#15803D</Color>
+            <Color x:Key="ColorPeligro">#B91C1C</Color>
+
+            <!-- ===== Estilos implícitos (se aplican solos a todos los controles de ese tipo) ===== -->
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorFondo}" />
+            </Style>
+
+            <Style TargetType="NavigationPage">
+                <Setter Property="BarBackgroundColor" Value="{StaticResource ColorPrimario}" />
+                <Setter Property="BarTextColor" Value="White" />
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource ColorTextoSuave}" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="TitleColor" Value="{StaticResource ColorTextoSuave}" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+
+            <Style TargetType="DatePicker">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+
+            <Style TargetType="SearchBar">
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource ColorTextoSuave}" />
+            </Style>
+
+            <!-- Botón principal (el de por defecto) -->
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorPrimario}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+                <Setter Property="Padding" Value="16,8" />
+            </Style>
+
+            <!-- ===== Estilos con nombre (se usan con Style="{StaticResource ...}") ===== -->
+            <Style x:Key="BotonAcento" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorAcento}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+            </Style>
+
+            <Style x:Key="BotonSecundario" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#E5E7EB" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+            </Style>
+
+            <Style x:Key="BotonPeligro" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorPeligro}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+            </Style>
+
+            <Style x:Key="Titulo" TargetType="Label">
+                <Setter Property="FontSize" Value="26" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTexto}" />
+            </Style>
+
+            <Style x:Key="Subtitulo" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoSuave}" />
+            </Style>
+
+            <Style x:Key="EtiquetaCampo" TargetType="Label">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoSuave}" />
+            </Style>
+
+            <!-- Tarjeta blanca con bordes redondeados, usada para cada elemento de las listas -->
+            <Style x:Key="Tarjeta" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorTarjeta}" />
+                <Setter Property="Stroke" Value="{StaticResource ColorBorde}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Padding" Value="14" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="14" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

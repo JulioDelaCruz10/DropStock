@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:modelos="clr-namespace:DropStock.Modelos"
+             x:Class="DropStock.ReservasPage"
+             Title="Reservas">
+
+    <Grid>
+        <!-- ===== Vista de lista ===== -->
+        <Grid x:Name="PanelLista" RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+            <SearchBar x:Name="BarraBusqueda" Grid.Row="0"
+                       Placeholder="Buscar por contacto o producto"
+                       TextChanged="BarraBusqueda_TextChanged" />
+
+            <Button Grid.Row="1" Text="+ Agregar reserva" Style="{StaticResource BotonAcento}"
+                    Clicked="BotonNuevo_Clicked" />
+
+            <Label x:Name="EtiquetaVacio" Grid.Row="2" Text="No hay reservas para mostrar."
+                   Style="{StaticResource Subtitulo}" HorizontalOptions="Center" IsVisible="False" />
+
+            <CollectionView x:Name="ListaReservas" Grid.Row="2" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="modelos:ReservasModel">
+                        <Border Style="{StaticResource Tarjeta}">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding Contacto}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding Producto, StringFormat='Producto: {0}'}" Style="{StaticResource Subtitulo}" />
+                                <Label Text="{Binding Unidades, StringFormat='Unidades: {0}'}" />
+                                <Label Text="{Binding Vence, StringFormat='Vence: {0:dd/MM/yyyy}'}" />
+                                <Label Text="Confirmada" TextColor="{StaticResource ColorExito}" FontAttributes="Bold">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Confirmada}" Value="False">
+                                            <Setter Property="Text" Value="Por confirmar" />
+                                            <Setter Property="TextColor" Value="{StaticResource ColorPeligro}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                                    <Button Grid.Column="0" Text="Editar" Style="{StaticResource BotonSecundario}"
+                                            Clicked="BotonEditar_Clicked" />
+                                    <Button Grid.Column="1" Text="Eliminar" Style="{StaticResource BotonPeligro}"
+                                            Clicked="BotonEliminar_Clicked" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- ===== Vista de formulario ===== -->
+        <ScrollView x:Name="PanelFormulario" IsVisible="False">
+            <VerticalStackLayout Padding="20" Spacing="10" MaximumWidthRequest="560">
+                <Label x:Name="TituloFormulario" Text="Nueva reserva" Style="{StaticResource Titulo}" />
+
+                <Label Text="Contacto (teléfono o correo) *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryContacto" Placeholder="Ej. 0991234567" />
+
+                <Label Text="Producto *" Style="{StaticResource EtiquetaCampo}" />
+                <Picker x:Name="PickerProducto" Title="Selecciona un producto" />
+
+                <Label Text="Unidades *" Style="{StaticResource EtiquetaCampo}" />
+                <Entry x:Name="EntryUnidades" Placeholder="Ej. 2" Keyboard="Numeric" />
+
+                <Label Text="Vence *" Style="{StaticResource EtiquetaCampo}" />
+                <DatePicker x:Name="SelectorVence" />
+
+                <HorizontalStackLayout Spacing="10">
+                    <Switch x:Name="SwitchConfirmada" />
+                    <Label Text="Reserva confirmada" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <Button x:Name="BotonGuardar" Text="Guardar" Margin="0,10,0,0" Clicked="BotonGuardar_Clicked" />
+                <Button Text="Cancelar" Style="{StaticResource BotonSecundario}" Clicked="BotonCancelar_Clicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
